@@ -381,9 +381,9 @@ a:hover {
 }
 
 .hero h1 {
-    font-size: clamp(2.6rem, 8.5vw, 5.5rem);
+    font-size: clamp(1.8rem, 9vw, 5.5rem);
     font-stretch: 116%;
-    max-width: 15ch;
+    max-width: 100%;
 }
 
 .hero h1 .hero-emphasis {
@@ -473,245 +473,6 @@ a:hover {
     margin: 0.9rem 0 0;
 }
 
-/* --- Shared foundations -------------------------------------------------- */
-
-.platform-foundations {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
-    padding-block: 1.5rem;
-    border-block: 1px solid var(--line-soft);
-}
-
-.platform-foundations h3 { font-size: 1.1rem; }
-.platform-foundations p { margin: 0.6rem 0 0; color: var(--text-muted); }
-.platform-foundations code { font-size: 0.9em; }
-
-@media (max-width: 640px) {
-    .platform-foundations { grid-template-columns: 1fr; }
-}
-
-/* --- Platform map --------------------------------------------------------- */
-
-.arch {
-    margin: 0 0 clamp(2.5rem, 5vw, 3.5rem);
-    padding: clamp(1.25rem, 3vw, 2rem);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-}
-
-.arch-head h3 {
-    margin: 0;
-    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
-    font-stretch: 108%;
-}
-
-.arch-head p {
-    margin: 0.4rem 0 0;
-    max-width: 62ch;
-    color: var(--text-muted);
-}
-
-/* The map needs JavaScript; without it the caption and product rows remain. */
-.arch-map,
-.arch-panel,
-.arch-legend {
-    display: none;
-}
-
-.arch.is-ready .arch-map,
-.arch.is-ready .arch-panel {
-    display: block;
-}
-
-.arch.is-ready .arch-legend {
-    display: flex;
-}
-
-.arch-map {
-    margin-top: clamp(1rem, 3vw, 1.75rem);
-}
-
-@media (max-width: 640px) {
-    .arch {
-        padding: 1rem;
-    }
-}
-
-.arch-svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
-    font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-}
-
-.arch-edge {
-    fill: none;
-    stroke: var(--text-faint);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0.55;
-    transition: opacity var(--speed) ease, stroke var(--speed) ease;
-}
-
-path.arch-arrow { fill: var(--text-faint); }
-path.arch-arrow-on { fill: var(--hot-text); }
-
-.arch-svg.has-focus .arch-edge { opacity: 0.16; }
-
-.arch-svg .arch-edge.is-on {
-    stroke: var(--hot-text);
-    stroke-width: 2;
-    stroke-dasharray: 6 6;
-    opacity: 1;
-    animation: arch-flow 900ms linear infinite;
-}
-
-@keyframes arch-flow {
-    to { stroke-dashoffset: -12; }
-}
-
-.arch-box {
-    --accent: var(--text-faint);
-    cursor: pointer;
-    outline: none;
-    transition: opacity var(--speed) ease;
-}
-
-.arch-box rect {
-    fill: var(--surface);
-    stroke: color-mix(in srgb, var(--accent) 55%, var(--line));
-    stroke-width: 1.5;
-    transition: stroke var(--speed) ease, fill var(--speed) ease;
-}
-
-.arch-box.is-outside rect {
-    fill: var(--surface-sunk);
-    stroke: var(--text-faint);
-    stroke-dasharray: 5 4;
-}
-
-.arch-title {
-    fill: var(--text);
-    font-weight: 600;
-}
-
-.arch-sub {
-    fill: var(--text-muted);
-}
-
-.arch-svg.has-focus .arch-box { opacity: 0.45; }
-.arch-svg.has-focus .arch-box.is-linked { opacity: 1; }
-
-.arch-box:hover rect,
-.arch-box.is-active rect {
-    stroke: var(--accent);
-    stroke-width: 2.5;
-    fill: color-mix(in srgb, var(--accent) 8%, var(--surface));
-}
-
-.arch-box.is-outside.is-active rect,
-.arch-box.is-outside:hover rect {
-    stroke: var(--text-muted);
-}
-
-.arch-box:focus-visible rect {
-    stroke: var(--ring);
-    stroke-width: 3;
-}
-
-.arch-panel {
-    --accent: var(--text-muted);
-    margin-top: clamp(1rem, 3vw, 1.5rem);
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--line);
-    min-height: 11rem;
-}
-
-.arch-panel-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 1rem;
-}
-
-.arch-panel h4 {
-    margin: 0;
-    font-size: 1.1rem;
-    font-stretch: 106%;
-    color: var(--accent);
-}
-
-.arch-panel-head a {
-    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    font-size: 0.78rem;
-}
-
-.arch-panel p {
-    margin: 0.45rem 0 0.8rem;
-    max-width: 70ch;
-    color: var(--text-muted);
-}
-
-.arch-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 0.5rem 1.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.92rem;
-}
-
-.arch-links li {
-    padding-left: 0.75rem;
-    border-left: 2px solid color-mix(in srgb, var(--hot-text) 55%, transparent);
-}
-
-.arch-links .mono {
-    display: block;
-    font-size: 0.72rem;
-    letter-spacing: 0.03em;
-    color: var(--text-faint);
-}
-
-.arch-legend {
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 1.25rem;
-    margin: 1rem 0 0;
-    font-size: 0.72rem;
-    color: var(--text-faint);
-}
-
-.arch-legend > span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-}
-
-.arch-key {
-    width: 1.6rem;
-    height: 0.85rem;
-    border-radius: 4px;
-    border: 1.5px solid var(--text-faint);
-}
-
-.arch-key-service {
-    background: var(--surface);
-}
-
-.arch-key-outside {
-    border-style: dashed;
-    background: var(--surface-sunk);
-}
-
 /* --- Products: one spec row each ---------------------------------------- */
 
 .product {
@@ -728,7 +489,6 @@ path.arch-arrow-on { fill: var(--hot-text); }
     border-bottom: 1px solid var(--line);
 }
 
-#platform,
 #tools {
     padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
@@ -821,35 +581,17 @@ path.arch-arrow-on { fill: var(--hot-text); }
 /* Each tool keeps the accent from its own mark. */
 .p-toast { --accent: #a35400; }
 .p-vibemon { --accent: #6b34dc; }
-.p-studio { --accent: #2b53cc; }
-.p-models { --accent: #1d7a3c; }
 .p-romty { --accent: #0a6f5f; }
-.p-memory { --accent: #a22c55; }
-.p-knowledge { --accent: #116a72; }
-.p-forge { --accent: #a35400; }
-.p-runway { --accent: #7a2fc0; }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .p-toast { --accent: #ffa14a; }
     :root:not([data-theme="light"]) .p-vibemon { --accent: #a78bfa; }
-    :root:not([data-theme="light"]) .p-studio { --accent: #7fa2ff; }
-    :root:not([data-theme="light"]) .p-models { --accent: #5ee08c; }
     :root:not([data-theme="light"]) .p-romty { --accent: #4fe8c8; }
-    :root:not([data-theme="light"]) .p-memory { --accent: #ff91ba; }
-    :root:not([data-theme="light"]) .p-knowledge { --accent: #45d6c4; }
-    :root:not([data-theme="light"]) .p-forge { --accent: #ffa14a; }
-    :root:not([data-theme="light"]) .p-runway { --accent: #c9a2ff; }
 }
 
 :root[data-theme="dark"] .p-toast { --accent: #ffa14a; }
 :root[data-theme="dark"] .p-vibemon { --accent: #a78bfa; }
-:root[data-theme="dark"] .p-studio { --accent: #7fa2ff; }
-:root[data-theme="dark"] .p-models { --accent: #5ee08c; }
 :root[data-theme="dark"] .p-romty { --accent: #4fe8c8; }
-:root[data-theme="dark"] .p-memory { --accent: #ff91ba; }
-:root[data-theme="dark"] .p-knowledge { --accent: #45d6c4; }
-:root[data-theme="dark"] .p-forge { --accent: #ffa14a; }
-:root[data-theme="dark"] .p-runway { --accent: #c9a2ff; }
 
 @media (max-width: 820px) {
     .product {
@@ -865,121 +607,6 @@ path.arch-arrow-on { fill: var(--hot-text); }
 
     .product-body {
         grid-column: 1 / -1;
-    }
-}
-
-/* --- Workflow: four steps on one rail ------------------------------------ */
-
-.flow {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(1rem, 2vw, 1.5rem);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-/* Steps take --accent from their .p-* class, which comes earlier in this file. */
-.flow-step {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 1.4rem 1.3rem 1.25rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--accent);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-    transition: transform var(--speed) ease, border-color var(--speed) ease;
-}
-
-.flow-step:hover {
-    transform: translateY(-3px);
-}
-
-/* The rail: a dashed connector into the next step. */
-.flow-step:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 2.35rem;
-    right: calc(-1 * clamp(1rem, 2vw, 1.5rem));
-    width: clamp(1rem, 2vw, 1.5rem);
-    border-top: 2px dashed color-mix(in srgb, var(--hot-text) 60%, transparent);
-}
-
-.flow-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 1.1rem;
-}
-
-.flow-num {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--hot-text);
-}
-
-.flow-marks {
-    display: inline-flex;
-}
-
-.flow-marks img {
-    width: 34px;
-    height: 34px;
-    padding: 2px;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 1px solid var(--line-soft);
-}
-
-.flow-marks img + img {
-    margin-left: -10px;
-}
-
-/* The last step lands on the brand accent: the app is running. */
-.flow-step.is-ship {
-    --accent: var(--hot-text);
-}
-
-.flow-step h3 {
-    font-size: 1.3rem;
-    font-stretch: 108%;
-    color: var(--accent);
-}
-
-.flow-step p {
-    margin: 0.6rem 0 0;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-}
-
-.flow-step .flow-svc {
-    margin-top: auto;
-    padding-top: 1rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.03em;
-    color: var(--text-faint);
-}
-
-@media (max-width: 960px) {
-    .flow {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .flow-step:nth-child(2n)::after {
-        display: none;
-    }
-}
-
-@media (max-width: 560px) {
-    .flow {
-        grid-template-columns: 1fr;
-    }
-
-    .flow-step::after {
-        display: none;
     }
 }
 
@@ -1176,11 +803,6 @@ path.arch-arrow-on { fill: var(--hot-text); }
 
     .steam path {
         opacity: var(--steam-opacity);
-        stroke-dasharray: none;
-    }
-
-    .arch-svg .arch-edge.is-on {
-        animation: none;
         stroke-dasharray: none;
     }
 }
